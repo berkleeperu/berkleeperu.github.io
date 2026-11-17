@@ -1,0 +1,162 @@
+{%- assign home = site.data.home -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title | escape }}</title>
+  <meta name="description" content="{{ home.intro.text | strip_newlines | escape }}">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="{{ "/assets/css/landing.css" | relative_url }}">
+</head>
+<body>
+
+  <header class="hero" id="home">
+    <img class="hero-bg" src="{{ "/assets/images/" | append: home.hero.image | relative_url }}" alt="{{ home.hero.image_alt }}"{% if home.hero.position %} style="object-position: {{ home.hero.position }}"{% endif %}>
+    <nav class="topbar">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#what-we-do">What we do</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="hero-text">
+      <h1 aria-label="{{ home.hero.title | join: ' ' }}">
+        {%- for line in home.hero.title -%}
+        <span aria-hidden="true">{% include letters.html text=line %}</span>
+        {%- endfor -%}
+      </h1>
+      <p class="mono">{{ home.hero.tagline }}</p>
+    </div>
+    <a class="scroll-cue" href="#work" aria-label="Scroll down">&#8595;</a>
+  </header>
+  <div class="hero-spacer"></div>
+  <div class="blind-edge" aria-hidden="true"></div>
+
+  <main>
+    <section class="work wrap" id="work">
+      <h2 class="display" aria-label="{{ home.work.heading | join: ' ' }}">
+        {%- for line in home.work.heading -%}
+        <span aria-hidden="true">{% include letters.html text=line %}</span>
+        {%- endfor -%}
+      </h2>
+      <div class="work-grid">
+        {%- for item in home.work.items %}
+        <a class="work-card" href="{{ item.url }}" target="_blank" rel="noopener" aria-label="Watch {{ item.title }} on YouTube">
+          <img src="{{ "/assets/images/" | append: item.image | relative_url }}" alt="" loading="lazy">
+          <span class="work-title">{{ item.title }}</span>
+        </a>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section class="intro wrap" id="about">
+      <div class="intro-text">
+        <h2 aria-label="{{ home.intro.heading }}"><span aria-hidden="true">{% include letters.html text=home.intro.heading %}</span></h2>
+        <p>{{ home.intro.text }}</p>
+        <p class="mono note"><span class="rule"></span>{{ home.intro.note }}</p>
+        <a class="mono arrow-link" href="{{ home.intro.link_url | relative_url }}">{{ home.intro.link_text }} <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="intro-photo">
+        <img src="{{ "/assets/images/" | append: home.intro.image | relative_url }}" alt="{{ home.intro.image_alt }}" loading="lazy"{% if home.intro.position %} style="object-position: {{ home.intro.position }}"{% endif %}>
+      </figure>
+    </section>
+
+    <section class="services wrap" id="what-we-do">
+      <h2 class="display" aria-label="{{ home.services.heading | join: ' ' }}">
+        {%- for line in home.services.heading -%}
+        <span aria-hidden="true">{% include letters.html text=line %}</span>
+        {%- endfor -%}
+      </h2>
+      <div class="cards">
+        {%- for item in home.services.items %}
+        <article class="card">
+          <img src="{{ "/assets/images/" | append: item.image | relative_url }}" alt="" loading="lazy"{% if item.position %} style="object-position: {{ item.position }}"{% endif %}>
+          <div class="card-text">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </div>
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact">
+      <h2 class="display huge" aria-label="{{ home.contact.heading | join: ' ' }}">
+        {%- for line in home.contact.heading -%}
+        <span aria-hidden="true">{% include letters.html text=line %}</span>
+        {%- endfor -%}
+      </h2>
+      <ul class="contact-links">
+        {%- for link in home.contact.links %}
+        <li>
+          <a class="mono" href="{{ link.url }}">
+            <span>{{ link.label }} <span aria-hidden="true">↗</span></span>
+            <small>{{ link.detail }}</small>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-foot wrap mono">{{ home.footer }}</footer>
+
+  <script>
+    // Header rolls up like a window blind, uncovering Selected Work underneath.
+    // The blind moves twice as fast as the scroll, so the page behind is revealed.
+    (function () {
+      if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+      var hero = document.querySelector(".hero");
+      var spacer = document.querySelector(".hero-spacer");
+      var edge = document.querySelector(".blind-edge");
+      var height = 0, queued = false;
+
+      function update() {
+        queued = false;
+        var roll = Math.min(Math.max(scrollY / (height / 2), 0), 1); // 0 = down, 1 = rolled up
+        var bottom = height * (1 - roll);
+        hero.style.clipPath = "inset(0 0 " + (height - bottom) + "px 0)";
+        hero.style.setProperty("--roll", roll);
+        edge.style.transform = "translateY(" + bottom + "px)";
+        hero.style.visibility = edge.style.visibility = roll >= 1 ? "hidden" : "";
+      }
+
+      function measure() {
+        height = hero.offsetHeight;
+        spacer.style.height = height / 2 + "px";
+        update();
+      }
+
+      document.documentElement.classList.add("blind-on");
+      addEventListener("scroll", function () {
+        if (!queued) { queued = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      addEventListener("resize", measure);
+      measure();
+    })();
+
+    // Work cards tilt toward the mouse and a soft light follows the cursor.
+    if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+      document.querySelectorAll(".work-card").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width;   // 0 = left edge, 1 = right edge
+          var y = (e.clientY - r.top) / r.height;   // 0 = top edge, 1 = bottom edge
+          card.style.setProperty("--ry", (x - 0.5) * 10 + "deg");
+          card.style.setProperty("--rx", (0.5 - y) * 8 + "deg");
+          card.style.setProperty("--mx", x * 100 + "%");
+          card.style.setProperty("--my", y * 100 + "%");
+        });
+        card.addEventListener("pointerleave", function () {
+          card.style.setProperty("--rx", "0deg");
+          card.style.setProperty("--ry", "0deg");
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>

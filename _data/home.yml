@@ -1,0 +1,57 @@
+# Everything on the home page lives here.
+# Change the text, or drop your photos in assets/images/ and update the file names.
+
+hero:
+  title: [Dany, Zare]          # each item is one line of the big title
+  tagline: Peruvian Association — Berklee College of Music
+  image: dany3.jpeg
+  position: 60% 35%            # which part of the photo stays visible when cropped
+  image_alt: Dany laughing on stage at a keyboard
+
+work:
+  heading: [Selected work.]
+  items:                       # add more cards by copying the 3 lines below
+    - title: Landina
+      image: landina.jpg
+      url: https://www.youtube.com/watch?v=K1Y0ULDQ68k
+
+intro:
+  heading: Peruvian musicians building community at Berklee
+  text: >-
+    We are the Peruvian student and alumni association at Berklee College of Music.
+    We bring Peruvian music to Boston, support new students, and stay connected
+    with the scene back home.
+  note: Berklee College of Music
+  link_text: About me
+  link_url: /aboutme/
+  image: dany1.webp
+  position: 52% center
+  image_alt: Black and white portrait of Dany
+
+services:
+  heading: [What we do.]
+  items:
+    - title: Concerts
+      image: dany2.webp
+      position: 45% center
+      text: Showcases of Peruvian music on and off campus.
+    - title: Workshops
+      image: dany1.webp
+      position: 55% center
+      text: Sessions on Afro-Peruvian and Andean rhythms, open to everyone.
+    - title: Community
+      image: dany3.jpeg
+      position: center 30%
+      text: Mentoring and support for Peruvian students arriving at Berklee.
+
+contact:
+  heading: [Let’s make, music together.]
+  links:
+    - label: Instagram
+      detail: "@berkleeperu"
+      url: https://instagram.com/
+    - label: Email
+      detail: hello@example.com
+      url: mailto:hello@example.com
+
+footer: © All rights reserved by Dany Zare, 2026.

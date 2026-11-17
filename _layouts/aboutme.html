@@ -1,0 +1,43 @@
+{%- assign home = site.data.home -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | append: " — " | append: site.title | escape }}</title>
+  <meta name="description" content="{{ page.content | strip_html | strip_newlines | truncate: 160 | escape }}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="{{ "/assets/css/landing.css" | relative_url }}">
+</head>
+<body class="light">
+
+  <nav class="topbar wrap page-topbar">
+    <a class="home-link" href="{{ "/" | relative_url }}">← {{ site.title }}</a>
+    <a href="{{ "/#work" | relative_url }}">Work</a>
+    <a href="{{ "/#what-we-do" | relative_url }}">What we do</a>
+    <a href="{{ "/#contact" | relative_url }}">Contact</a>
+  </nav>
+
+  <main class="about-page wrap">
+    <div class="about-bio">
+      <h1 class="display huge" aria-label="{{ page.heading | join: ' ' }}">
+        {%- for line in page.heading -%}
+        <span aria-hidden="true">{% include letters.html text=line %}</span>
+        {%- endfor -%}
+      </h1>
+      <div class="bio-text">
+        {{ content }}
+      </div>
+    </div>
+    <figure class="about-photo">
+      <img src="{{ "/assets/images/" | append: page.photo | relative_url }}" alt="{{ page.photo_alt }}"{% if page.photo_position %} style="object-position: {{ page.photo_position }}"{% endif %}>
+    </figure>
+  </main>
+
+  <footer class="site-foot wrap mono">{{ home.footer }}</footer>
+
+</body>
+</html>

@@ -1,0 +1,525 @@
+/* Home page styles (used by _layouts/landing.html) */
+
+:root {
+  --bg: #000;
+  --text: #efefeb;
+  --muted: #9d9d99;
+  --line: #2a2a2e;
+  --accent: #d81118; /* Berklee Peru red, from the banner */
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --gutter: clamp(20px, 4.5vw, 88px);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.6 Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 0.95;
+}
+
+h1 > span, .display > span { display: block; }
+
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.wrap { padding-inline: var(--gutter); }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  max-height: 1100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0 var(--gutter);
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* darken the top for the title and fade into the page at the bottom */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 45%, rgba(0, 0, 0, 0.6) 85%, #000 100%);
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 24px;
+  padding-block: 22px;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.topbar a { text-decoration: none; opacity: 0.75; }
+.topbar a:hover { opacity: 1; }
+
+.hero-text { margin-top: clamp(8px, 4vh, 48px); }
+
+.hero h1 {
+  font-size: clamp(4rem, 11vw, 10rem);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* title letters grow and turn red under the mouse (see _includes/letters.html) */
+.w { white-space: nowrap; }
+
+.ch {
+  display: inline-block;
+  transform-origin: 50% 85%;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.ch:hover {
+  transition-duration: 0.08s; /* snap in fast, ease back out slower */
+  color: var(--accent);
+  transform: scale(1.25);
+}
+
+.hero-text p {
+  max-width: 26ch;
+  margin: 28px 0 0;
+  color: var(--text);
+  opacity: 0.85;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  translate: -50% 0;
+  font-size: 22px;
+  text-decoration: none;
+  opacity: 0.7;
+  animation: bob 2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% { transform: translateY(6px); }
+}
+
+/* ---------- Window-blind roll (turned on by the script in landing.html) ---------- */
+
+.hero-spacer, .blind-edge { display: none; }
+
+.blind-on .hero {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+/* no fade to black at the bottom, so the blind has a clean edge */
+.blind-on .hero::after {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 45%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* photo and title drift up as the blind rolls */
+.blind-on .hero-bg { transform: translateY(calc(var(--roll, 0) * -12%)); }
+.blind-on .hero-text,
+.blind-on .topbar { transform: translateY(calc(var(--roll, 0) * -18vh)); }
+.blind-on .scroll-cue { opacity: calc(0.7 - var(--roll, 0) * 3); }
+
+.blind-on .hero-spacer { display: block; }
+
+/* the bottom rail of the blind, with a shadow falling onto the page */
+.blind-on .blind-edge {
+  display: block;
+  position: fixed;
+  top: -8px;
+  left: 0;
+  right: 0;
+  z-index: 11;
+  height: 8px;
+  background: linear-gradient(to bottom, #3a3a40, #121214);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+
+/* ---------- Selected work ---------- */
+
+.work { padding-top: clamp(72px, 10vw, 140px); }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 560px));
+  gap: 16px;
+  perspective: 1000px;
+}
+
+.work-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  color: var(--text);
+  text-decoration: none;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease;
+}
+
+.work-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+/* shadow rising from the bottom of the photo */
+.work-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 25%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* soft light that follows the mouse */
+.work-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.18), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.work-title {
+  position: absolute;
+  left: 22px;
+  bottom: 16px;
+  z-index: 2;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* while hovering everything reacts fast; the slower values above apply when the mouse leaves */
+.work-card:hover,
+.work-card:focus-visible {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+  transition: transform 0.06s linear, box-shadow 0.15s ease;
+}
+
+.work-card:hover img,
+.work-card:focus-visible img { transform: scale(1.06); transition-duration: 0.2s; }
+
+.work-card:hover::after,
+.work-card:hover::before,
+.work-card:focus-visible::after { opacity: 1; transition-duration: 0.12s; }
+
+.work-card:hover .work-title,
+.work-card:focus-visible .work-title { opacity: 1; transform: none; transition-duration: 0.15s; }
+
+.work-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* phones have no hover, so always show the name */
+@media (hover: none) {
+  .work-card::after, .work-title { opacity: 1; }
+  .work-title { transform: none; }
+}
+
+/* ---------- Intro ---------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 420px);
+  gap: clamp(40px, 8vw, 160px);
+  align-items: center;
+  padding-block: clamp(96px, 16vw, 220px);
+}
+
+.intro h2 {
+  max-width: 16ch;
+  font-size: clamp(2.6rem, 4.6vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.intro p {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.rule {
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.arrow-link {
+  display: inline-block;
+  margin-top: 24px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+  transition: border-color 0.2s;
+}
+
+.arrow-link:hover { border-color: var(--accent); }
+
+.intro-photo {
+  margin: 0;
+  rotate: 2deg;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+  outline: 1px solid var(--line);
+  outline-offset: 10px;
+}
+
+.intro-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* ---------- What we do ---------- */
+
+.services { padding-bottom: clamp(96px, 14vw, 200px); }
+
+.display {
+  font-size: clamp(2.75rem, 5.5vw, 5rem);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+/* the hovered card grows and pushes the others aside */
+.cards {
+  display: flex;
+  gap: 12px;
+  height: clamp(320px, 30vw, 500px);
+}
+
+.card {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  transition: flex-grow 0.45s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+  flex-grow: 2.2;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8);
+  transition-duration: 0.3s, 0.2s;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 55%);
+}
+
+/* shadow layer that falls over the photo on hover */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0.15) 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.card:hover::before { opacity: 1; transition-duration: 0.15s; }
+
+.card-text {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  z-index: 2;
+}
+
+.card h3 { font-size: clamp(1.75rem, 2.4vw, 2.4rem); font-weight: 500; }
+
+/* description slides in on hover */
+.card p {
+  margin: 0;
+  max-height: 0;
+  opacity: 0;
+  font-size: 13px;
+  color: var(--text);
+  transition: max-height 0.4s ease, opacity 0.4s ease, margin 0.4s ease;
+}
+
+.card:hover img { transform: scale(1.04); }
+.card:hover p { max-height: 6em; opacity: 0.85; margin-top: 8px; }
+
+/* ---------- Contact ---------- */
+
+.contact { padding-bottom: clamp(80px, 10vw, 140px); }
+
+.display.huge { font-size: clamp(3.25rem, 9vw, 8.5rem); margin-bottom: 48px; }
+
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 280px));
+  gap: 28px 64px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-links a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.contact-links a:hover { border-color: var(--accent); }
+
+.contact-links small { color: var(--muted); font-size: 11px; }
+
+/* ---------- About me page (_layouts/aboutme.html) ---------- */
+
+.page-topbar { align-items: baseline; }
+.page-topbar .home-link { margin-right: auto; opacity: 1; }
+
+.about-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: clamp(40px, 7vw, 120px);
+  align-items: start;
+  padding-block: clamp(40px, 6vw, 96px) clamp(96px, 12vw, 180px);
+}
+
+.bio-text { max-width: 60ch; }
+
+/* white version of the site, used by the About me page */
+body.light {
+  --bg: #fff;
+  --text: #111113;
+  --muted: #5c5c60;
+  --line: #dcdcde;
+  --bio: #333336;
+}
+
+.light .about-photo { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22); }
+
+.bio-text p {
+  margin: 0 0 1.2em;
+  color: var(--bio, #cfcfcb);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.bio-text p:first-child {
+  color: var(--text);
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.6;
+}
+
+.bio-text a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.bio-text a:hover { color: var(--accent); }
+
+/* photo stays in view while the bio scrolls */
+.about-photo {
+  position: sticky;
+  top: 40px;
+  margin: 0;
+  rotate: -1.5deg;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+  outline: 1px solid var(--line);
+  outline-offset: 10px;
+}
+
+.about-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* ---------- Footer ---------- */
+
+.site-foot {
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 800px) {
+  .intro { grid-template-columns: 1fr; }
+  .intro-photo { width: calc(100% - 24px); max-width: 360px; margin-inline: auto; outline-offset: 6px; }
+  .about-page { grid-template-columns: 1fr; }
+  .about-photo { position: static; width: calc(100% - 24px); max-width: 420px; margin-inline: auto; }
+  .cards { flex-direction: column; height: auto; }
+  .card { flex: none; aspect-ratio: 9 / 8; }
+  .card p { max-height: none; opacity: 0.85; margin-top: 8px; } /* no hover on phones */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-cue { animation: none; }
+}

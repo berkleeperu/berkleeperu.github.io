@@ -1,0 +1,8 @@
+{%- comment -%}
+  Wraps every letter of include.text in <span class="ch"> for the hover effect.
+  Words are kept together so a title never breaks in the middle of a word.
+{%- endcomment -%}
+{%- assign words = include.text | split: " " -%}
+{%- for word in words -%}
+<span class="w">{%- assign chars = word | split: "" -%}{%- for ch in chars -%}<span class="ch">{{ ch }}</span>{%- endfor -%}</span>{%- unless forloop.last -%}{{ " " }}{%- endunless -%}
+{%- endfor -%}
